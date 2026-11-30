@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c32">
+  <title>BolKhata – Your voice ledger</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">B</div>
+    <div>
+      <h1>BolKhata</h1>
+      <p>Your shop. Your language. Your hisaab.</p>
+    </div>
+    <span class="demo-tag">DEMO</span>
+  </header>
+
+  <main class="layout">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TODAY'S SHOP SUMMARY</p>
+        <h2>Namaste! <span id="shopGreeting">Let's manage today's udhaar.</span></h2>
+        <p class="muted">Add a credit entry, check balances or prepare a reminder — without slowing down your counter.</p>
+      </div>
+      <label class="language-control">
+        <span>Voice language</span>
+        <select id="languageSelect">
+          <option value="hi-IN">Hindi</option>
+          <option value="te-IN">Telugu</option>
+          <option value="ta-IN">Tamil</option>
+          <option value="en-IN">English (India)</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="stats-grid" aria-label="Shop summary">
+      <article class="stat-card">
+        <span class="stat-label">Total udhaar pending</span>
+        <strong id="totalPending">₹0</strong>
+        <small>Across all customers</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Customers</span>
+        <strong id="customerCount">0</strong>
+        <small>In your ledger</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Today's entries</span>
+        <strong id="todayCount">0</strong>
+        <small>Credits recorded today</small>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel voice-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VOICE LEDGER</p>
+            <h3>Just say the entry</h3>
+          </div>
+          <span class="live-dot">● Ready</span>
+        </div>
+        <p class="muted">Try: “Ramesh 240 doodh aur atta” or type the same request below.</p>
+        <button id="micButton" class="mic-button" type="button" aria-label="Start voice entry">
+          <span class="mic-icon">🎙</span>
+          <span id="micLabel">Tap to speak</span>
+        </button>
+        <div class="command-row">
+          <input id="commandInput" type="text" placeholder="Example: Ramesh 240 doodh aur atta">
+          <button id="processCommand" class="primary-button" type="button">Add entry</button>
+        </div>
+        <div class="quick-actions">
+          <button class="chip" data-command="How much udhaar is pending">Check total pending</button>
+          <button class="chip" data-command="Show Ramesh balance">Check Ramesh</button>
+        </div>
+        <p id="voiceStatus" class="status-message" role="status">Your voice entry will appear here.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER LEDGER</p>
+            <h3>People who buy from you</h3>
+          </div>
+          <button id="addCustomerToggle" class="text-button" type="button">+ Add customer</button>
+        </div>
+        <div id="addCustomerForm" class="add-customer hidden">
+          <input id="newCustomerName" type="text" placeholder="Customer name">
+          <input id="newCustomerPhone" type="tel" placeholder="Phone (optional)">
+          <button id="saveCustomer" class="primary-button" type="button">Save customer</button>
+        </div>
+        <input id="customerSearch" class="search-input" type="search" placeholder="Search customer...">
+        <div id="customerList" class="customer-list"></div>
+      </article>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">RECENT ACTIVITY</p>
+          <h3>Latest entries</h3>
+        </div>
+        <span class="muted small">Demo data stays on this device</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Items</th><th>Amount</th><th>Time</th><th></th></tr></thead>
+          <tbody id="transactionRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel reminder-panel">
+      <div>
+        <p class="eyebrow">POLITE FOLLOW-UP</p>
+        <h3>Prepare a payment reminder</h3>
+        <p class="muted">Choose a customer to create a message you can review and share.</p>
+      </div>
+      <div class="reminder-controls">
+        <select id="reminderCustomer"></select>
+        <button id="makeReminder" class="secondary-button" type="button">Create reminder</button>
+      </div>
+      <div id="reminderPreview" class="reminder-preview hidden">
+        <p id="reminderText"></p>
+        <div class="preview-actions">
+          <button id="copyReminder" class="secondary-button" type="button">Copy message</button>
+          <a id="whatsappLink" class="primary-button link-button" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>BolKhata prototype · Built for small shops in India</span>
+      <button id="resetDemo" class="reset-button" type="button">Reset demo data</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

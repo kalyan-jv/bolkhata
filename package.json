@@ -1,0 +1,12 @@
+{
+  "name": "bolkhata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first udhaar ledger prototype for small Indian shops",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
